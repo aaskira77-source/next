@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>What To Do Right Now</title>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.12);
+      --text-main: #f8fafc;
+      --text-muted: #9aa4b2;
+      --accent: #7c7cff;
+      --accent-soft: rgba(124,124,255,0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(124,124,255,0.15), transparent),
+        radial-gradient(800px 500px at 90% 10%, rgba(255,255,255,0.05), transparent),
+        var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 96px 24px 72px;
+    }
+
+    /* HEADER */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 3.6rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin: 0 0 24px;
+    }
+
+    .lead {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0e14;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+
+    /* FOCUS PANEL */
+    .panel {
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px;
+    }
+
+    .panel h3 {
+      font-size: 1.2rem;
+      margin: 0 0 16px;
+    }
+
+    .panel p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 32px;
+    }
+
+    .signals {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .signal {
+      border-left: 2px solid var(--accent-soft);
+      padding-left: 14px;
+    }
+
+    .signal strong {
+      display: block;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .signal span {
+      font-size: 0.95rem;
+    }
+
+    /* SECTIONS */
+    .section {
+      margin-top: 140px;
+      max-width: 640px;
+    }
+
+    .section h2 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .section p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    footer {
+      margin-top: 160px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 2.6rem;
+      }
+
+      .signals {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">A decision aid for real life</div>
+        <h1>What to do.<br>Right now.</h1>
+        <div class="lead">
+          When your brain is tired of choosing —  
+          and scrolling just makes it worse.
+        </div>
+
+        <div class="actions">
+          <a href="https://askira0.gumroad.com/l/mqqrje?_gl=1*9j83af*_ga*MTM0Nzc3MzUzOC4xNzY5MDk2NTkx*_ga_6LJN6D94N6*czE3NjkzNTY5MTAkbzkkZzEkdDE3NjkzNTY5MTckajUzJGwwJGgw" class="btn btn-primary">Read the guide</a>
+          <a href="https://next8.netlify.app/" class="btn btn-secondary">Try the app</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Why this exists</h3>
+        <p>
+          Most advice fails because it ignores context.  
+          This filters the noise down to one thing that fits *you*.
+        </p>
+
+        <div class="signals">
+          <div class="signal">
+            <strong>Time</strong>
+            <span>Minutes vs hours</span>
+          </div>
+          <div class="signal">
+            <strong>Mood</strong>
+            <span>Bored, tense, low, calm</span>
+          </div>
+          <div class="signal">
+            <strong>Energy</strong>
+            <span>Mental, physical, none</span>
+          </div>
+          <div class="signal">
+            <strong>Reality</strong>
+            <span>What you actually have</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIDE -->
+    <section class="section">
+      <h2>The guide</h2>
+      <p>
+        A short, calm read about boredom, attention, and why doing *anything*
+        is often harder than doing the right thing.
+      </p>
+    </section>
+
+    <!-- APP -->
+    <section class="section">
+      <h2>The app</h2>
+      <p>
+        No feeds. No streaks.  
+        Just one suggestion — then you’re done.
+      </p>
+    </section>
+
+    <footer>
+      Made by Ahmed · Quiet by design
+    </footer>
+
+  </div>
+
+</body>
+</html>
