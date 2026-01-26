@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Next</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+:root {
+  --bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --card: #ffffff;
+  --text: #1a1a2e;
+  --sub: #6b7280;
+  --accent: #667eea;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow: hidden;
+}
+.app {
+  width: 100%;
+  max-width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+/* SPLASH SCREEN */
+.splash {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.5s ease;
+}
+.splash.hide {
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+.logo {
+  font-size: 120px;
+  margin-bottom: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+.app-name {
+  font-size: 64px;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  animation: fadeInUp 1s ease;
+}
+.tap-text {
+  color: rgba(255,255,255,0.8);
+  margin-top: 30px;
+  font-size: 16px;
+  font-weight: 400;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+/* SCREENS */
+.screen {
+  display: none;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px;
+}
+.screen.active {
+  display: flex;
+}
+.question {
+  font-size: clamp(24px, 5vw, 32px);
+  font-weight: 700;
+  color: white;
+  text-align: center;
+  margin-bottom: 60px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  opacity: 0;
+  animation: fadeIn 0.6s ease forwards;
+  padding: 0 20px;
+  max-width: 600px;
+  line-height: 1.4;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.options-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 400px;
+}
+.card {
+  background: white;
+  border-radius: 24px;
+  padding: 24px 28px;
+  cursor: pointer;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  width: 100%;
+  max-width: 350px;
+  user-select: none;
+  transform: translateY(20px);
+}
+.card.show {
+  animation: slideUpFade 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+.card:nth-child(4) { animation-delay: 0.4s; }
+.card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+}
+.card.clicked {
+  animation: gentleClick 0.5s ease forwards;
+  filter: brightness(1.05);
+}
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes gentleClick {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.card-icon {
+  font-size: 36px;
+  min-width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  flex-shrink: 0;
+}
+/* Card colors */
+#time .card:nth-child(1) .card-icon {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+}
+#time .card:nth-child(2) .card-icon {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+}
+#time .card:nth-child(3) .card-icon {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  color: white;
+}
+#mood .card:nth-child(1) .card-icon {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+}
+#mood .card:nth-child(2) .card-icon {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+}
+#mood .card:nth-child(3) .card-icon {
+  background: linear-gradient(135deg, #ec4899, #db2777);
+  color: white;
+}
+#mood .card:nth-child(4) .card-icon {
+  background: linear-gradient(135deg, #06b6d4, #0891b2);
+  color: white;
+}
+#type .card:nth-child(1) .card-icon {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  color: white;
+}
+#type .card:nth-child(2) .card-icon {
+  background: linear-gradient(135deg, #ec4899, #db2777);
+  color: white;
+}
+#type .card:nth-child(3) .card-icon {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+}
+#type .card:nth-child(4) .card-icon {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+}
+/* TASK RESULT */
+.task-result {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+  max-width: 500px;
+}
+.task-result.active {
+  display: flex;
+}
+.task-card {
+  background: white;
+  border-radius: 32px;
+  padding: 40px 30px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  opacity: 0;
+  animation: scaleFadeIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  width: 100%;
+}
+@keyframes scaleFadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.task-icon {
+  font-size: 80px;
+  margin-bottom: 24px;
+}
+.task-main {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+.task-subtitle {
+  font-size: 16px;
+  color: var(--sub);
+  line-height: 1.6;
+  margin-bottom: 24px;
+  padding: 0 10px;
+}
+.no-pressure {
+  font-size: 14px;
+  color: var(--sub);
+  font-style: italic;
+  margin-bottom: 32px;
+  opacity: 0.8;
+}
+button {
+  padding: 16px 40px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s ease;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  width: 100%;
+  max-width: 250px;
+}
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(102, 126, 234, 0.5);
+}
+button:active {
+  transform: translateY(0);
+}
+/* Resource toggle */
+.resource-toggle {
+  margin: 20px 0 32px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--sub);
+  font-size: 14px;
+  cursor: pointer;
+  width: 100%;
+}
+.resource-toggle input {
+  display: none;
+}
+.toggle-switch {
+  width: 40px;
+  height: 20px;
+  background: #e5e7eb;
+  border-radius: 10px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.resource-toggle input:checked + .toggle-switch {
+  background: #10b981;
+}
+.resource-toggle input:checked + .toggle-switch::after {
+  transform: translateX(20px);
+}
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .logo { font-size: 80px; }
+  .app-name { font-size: 48px; }
+  .question { margin-bottom: 40px; font-size: 28px; padding: 0 30px; }
+  .options-container { gap: 16px; }
+  .card { padding: 20px 24px; font-size: 16px; max-width: 320px; }
+  .card-icon { font-size: 32px; min-width: 56px; height: 56px; }
+  .task-card { padding: 30px 24px; margin: 0 10px; }
+  .task-main { font-size: 24px; }
+  .task-icon { font-size: 64px; }
+  button { padding: 14px 32px; font-size: 16px; }
+  .task-subtitle { padding: 0; }
+}
+@media (max-width: 480px) {
+  .logo { font-size: 60px; }
+  .app-name { font-size: 36px; }
+  .question { font-size: 24px; margin-bottom: 30px; }
+  .task-main { font-size: 22px; }
+  .task-icon { font-size: 56px; }
+  .tap-text { font-size: 15px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- SPLASH -->
+  <div class="splash" id="splash" onclick="startApp()">
+    <div class="logo">✨</div>
+    <div class="app-name">Next</div>
+    <div class="tap-text">Start wherever you are</div>
+  </div>
+  <!-- TIME -->
+  <div class="screen" id="time">
+    <div class="question">How much time do you have?</div>
+    <div class="options-container">
+      <div class="card" onclick="selectTime('short', this)">
+        <div class="card-icon">⚡</div>
+        <span>A few minutes</span>
+      </div>
+      <div class="card" onclick="selectTime('medium', this)">
+        <div class="card-icon">⏰</div>
+        <span>A bit of time</span>
+      </div>
+      <div class="card" onclick="selectTime('long', this)">
+        <div class="card-icon">🌅</div>
+        <span>Plenty of time</span>
+      </div>
+    </div>
+  </div>
+  <!-- MOOD -->
+  <div class="screen" id="mood">
+    <div class="question">How are you feeling?</div>
+    <div class="options-container">
+      <div class="card" onclick="selectMood('bored', this)">
+        <div class="card-icon">😐</div>
+        <span>Feeling bored</span>
+      </div>
+      <div class="card" onclick="selectMood('stressed', this)">
+        <div class="card-icon">😰</div>
+        <span>A bit stressed</span>
+      </div>
+      <div class="card" onclick="selectMood('restless', this)">
+        <div class="card-icon">⚡</div>
+        <span>Low energy / restless</span>
+      </div>
+      <div class="card" onclick="selectMood('calm', this)">
+        <div class="card-icon">😌</div>
+        <span>Feeling calm</span>
+      </div>
+    </div>
+  </div>
+  <!-- TYPE -->
+  <div class="screen" id="type">
+    <div class="question">What do you feel like doing?</div>
+    <div class="options-container">
+      <div class="card" onclick="selectType('relax', this)">
+        <div class="card-icon">🧘</div>
+        <span>Relaxing</span>
+      </div>
+      <div class="card" onclick="selectType('creative', this)">
+        <div class="card-icon">🎨</div>
+        <span>Creative</span>
+      </div>
+      <div class="card" onclick="selectType('learn', this)">
+        <div class="card-icon">📚</div>
+        <span>Learning</span>
+      </div>
+      <div class="card" onclick="selectType('physical', this)">
+        <div class="card-icon">💪</div>
+        <span>Physical</span>
+      </div>
+    </div>
+  </div>
+  <!-- TASK RESULT -->
+  <div class="task-result" id="result">
+    <div class="task-card">
+      <div class="task-icon" id="taskIcon"></div>
+      <div class="task-main" id="taskMain"></div>
+      <div class="task-subtitle" id="taskAlt"></div>
+      <div class="no-pressure" id="noPressure">No pressure. Just a suggestion.</div>
+      <div class="resource-toggle" id="resourceToggle" style="display: none;">
+        <input type="checkbox" id="limitedResources" onchange="toggleResources()">
+        <label for="limitedResources" class="toggle-switch"></label>
+        <span>Keep it simple</span>
+      </div>
+      <button onclick="restart()">What's next?</button>
+    </div>
+  </div>
+</div>
+<script>
+let time, mood, type;
+let lastTaskKey = null;
+let limitedResources = false;
+const typeIcons = {
+  relax: '🧘',
+  creative: '🎨',
+  learn: '📚',
+  physical: '💪'
+};
+
+// Resource alternatives for common activities
+const noResourceAlternatives = {
+  youtube: "Look for similar content on free platforms or use your imagination",
+  netflix: "Read a book or listen to a podcast instead",
+  cooking: "Assemble a no-cook meal or plan recipes for later",
+  baking: "Make a simple snack with what you have",
+  photography: "Use your phone camera or simply observe interesting scenes",
+  paint: "Use digital apps or just sketch with pencil",
+  buy: "Make something instead or repurpose what you have",
+  money: "Find free alternatives or DIY solutions",
+  equipment: "Use household items as substitutes",
+  computer: "Do an analog version of the activity",
+  phone: "Go screen-free for a while",
+  internet: "Try offline activities or use a library",
+  special: "Simplify to basic ingredients/materials",
+  complex: "Try a simpler version",
+  expensive: "Find a budget-friendly alternative"
+};
+
+function startApp() {
+  document.getElementById('splash').classList.add('hide');
+  setTimeout(() => {
+    document.getElementById('splash').style.display = 'none';
+    showScreen('time');
+  }, 500);
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('result').classList.remove('active');
+  
+  // Reset card animations
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(card => {
+    card.classList.remove('show');
+    card.classList.remove('clicked');
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.pointerEvents = 'auto';
+    card.style.filter = 'none';
+  });
+  
+  setTimeout(() => {
+    document.getElementById(id).classList.add('active');
+    const cards = document.querySelectorAll(`#${id} .card`);
+    cards.forEach((card, index) => {
+      setTimeout(() => {
+        card.classList.add('show');
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      }, 100 * (index + 1));
+    });
+  }, 100);
+}
+
+function animateCardClick(element, callback) {
+  element.classList.add('clicked');
+  // Apply gentle effect to other cards
+  const allCards = element.parentElement.querySelectorAll('.card');
+  allCards.forEach(card => {
+    if (card !== element) {
+      card.style.opacity = '0.7';
+      card.style.pointerEvents = 'none';
+    }
+  });
+  setTimeout(callback, 500);
+}
+
+function selectTime(t, element) {
+  time = t;
+  animateCardClick(element, () => showScreen('mood'));
+}
+
+function selectMood(m, element) {
+  mood = m;
+  animateCardClick(element, () => showScreen('type'));
+}
+
+function selectType(t, element) {
+  type = t;
+  animateCardClick(element, () => {
+    document.getElementById('taskIcon').textContent = typeIcons[t];
+    generateTask();
+  });
+}
+
+function generateTask() {
+  if (!time || !mood || !type) {
+    console.error('Missing selection:', {time, mood, type});
+    return;
+  }
+  
+  const bucket = tasks[time][mood][type];
+  
+  // Prevent repeat tasks (max 10 attempts to avoid infinite loop)
+  let task;
+  let attempts = 0;
+  let maxAttempts = Math.min(bucket.length * 3, 10);
+  
+  do {
+    task = bucket[Math.floor(Math.random() * bucket.length)];
+    attempts++;
+  } while (task[0] === lastTaskKey && attempts < maxAttempts);
+  
+  lastTaskKey = task[0];
+  
+  // Apply resource alternatives if toggled
+  let [main, alt] = task;
+  if (limitedResources) {
+    alt = applyResourceAlternatives(alt);
+  }
+  
+  document.getElementById('taskMain').innerText = main;
+  document.getElementById('taskAlt').innerText = alt;
+  
+  // Show resource toggle for certain activity types
+  const showToggle = type === 'creative' || type === 'learn' || type === 'physical';
+  document.getElementById('resourceToggle').style.display = showToggle ? 'flex' : 'none';
+  
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('result').classList.add('active');
+}
+
+function applyResourceAlternatives(altText) {
+  let newAlt = altText;
+  // Check for keywords and replace
+  for (const [keyword, alternative] of Object.entries(noResourceAlternatives)) {
+    if (altText.toLowerCase().includes(keyword.toLowerCase())) {
+      newAlt += " Or if you'd like to keep it simple: " + alternative;
+      break;
+    }
+  }
+  
+  // General fallback if no specific keyword found
+  if (newAlt === altText) {
+    newAlt += " If you'd like to simplify, use what you have on hand.";
+  }
+  
+  return newAlt;
+}
+
+function toggleResources() {
+  limitedResources = document.getElementById('limitedResources').checked;
+  // Regenerate task with new resource setting
+  if (time && mood && type) {
+    generateTask();
+  }
+}
+
+function restart() {
+  document.getElementById('result').classList.remove('active');
+  time = null;
+  mood = null;
+  type = null;
+  // Reset resource toggle
+  document.getElementById('limitedResources').checked = false;
+  limitedResources = false;
+  
+  setTimeout(() => {
+    showScreen('time');
+  }, 300);
+}
+
+// KEEPING TASKS EXACTLY THE SAME AS BEFORE
+const tasks = {
+  short: {
+    bored: {
+      relax: [
+        ["Watch a 5-minute stand-up comedy clip on YouTube", "Search for 'best comedy bits' or your favorite comedian"],
+        ["Browse through /r/MadeMeSmile or /r/Eyebleach on Reddit", "Wholesome content for a quick mood boost"],
+        ["Look at satellite images of interesting places on Google Earth", "Find random cities, islands, or landmarks"]
+      ],
+      creative: [
+        ["Use a random word generator and draw the first word in 3 minutes", "Try randomwordgenerator.com - no rules, just draw"],
+        ["Write a six-word story about your day so far", "Hemingway's challenge: tell a story in exactly six words"],
+        ["Take 10 photos of the same object from different angles", "Find interesting perspectives on something ordinary"]
+      ],
+      learn: [
+        ["Read the Wikipedia article for today's date in history", "Click 'On this day' on Wikipedia's main page"],
+        ["Watch a 5-minute TED-Ed animation on a random topic", "Browse TED-Ed's YouTube channel"],
+        ["Learn 5 words in a language you don't speak", "Use Duolingo or Google Translate for basics"]
+      ],
+      physical: [
+        ["Do wall push-ups: 3 sets of 10 reps", "Stand arm's length from wall, lean in, push back"],
+        ["Practice balance: stand on one leg for 30 seconds each", "Close your eyes for extra challenge"],
+        ["Walk up and down your stairs 5 times", "Or do high knees in place for 1 minute"]
+      ]
+    },
+    stressed: {
+      relax: [
+        ["Do box breathing: inhale 4, hold 4, exhale 4, hold 4 for 5 rounds", "Navy SEAL technique for instant calm"],
+        ["Use the 5-4-3-2-1 grounding technique", "Name 5 things you see, 4 you touch, 3 you hear, 2 you smell, 1 you taste"],
+        ["Listen to brown noise or rain sounds on YouTube for 5 minutes", "Close your eyes and just listen"]
+      ],
+      creative: [
+        ["Scribble aggressively on paper for 2 minutes, then find shapes", "Release tension, then find patterns in the chaos"],
+        ["Write down everything stressing you out, then tear up the paper", "Physical act of releasing worries"],
+        ["Color in a mandala or geometric pattern", "Search 'free printable mandalas' or use a coloring app"]
+      ],
+      learn: [
+        ["Watch a calming nature documentary clip", "Planet Earth or Blue Planet on YouTube"],
+        ["Read a short story or poem about peace", "Try 'The Peace of Wild Things' by Wendell Berry"],
+        ["Listen to a 5-minute guided meditation", "Try Headspace, Calm, or free ones on YouTube"]
+      ],
+      physical: [
+        ["Do child's pose and cat-cow stretches", "Yoga basics for stress relief, 5 minutes"],
+        ["Go for a short walk around your block", "Leave phone behind, just observe surroundings"],
+        ["Shake it out: literally shake your arms and legs for 1 minute", "Release physical stress buildup"]
+      ]
+    },
+    restless: {
+      relax: [
+        ["Play a quick puzzle game: Wordle, Sudoku, or crossword", "Something to focus mental energy"],
+        ["Organize one small space: a drawer, desktop, or shelf", "Quick productive task"],
+        ["Do a quick tidy: set timer for 5 minutes and clean one area", "Visible progress feels good"]
+      ],
+      creative: [
+        ["Speed sketch: draw 5 things in your room in 1 minute each", "Quick observation exercise"],
+        ["Brainstorm 20 ideas for anything: business, art, dinner", "Quantity over quality, no filtering"],
+        ["Take a photo challenge: capture 5 textures around you", "Train your eye for details"]
+      ],
+      learn: [
+        ["Watch a 5-minute 'How It's Made' video", "Satisfying to watch things being created"],
+        ["Learn a magic trick or card shuffle on YouTube", "Quick skill with immediate payoff"],
+        ["Read 'Today I Learned' posts on Reddit", "Quick fascinating facts at /r/todayilearned"]
+      ],
+      physical: [
+        ["Do 50 jumping jacks as fast as you can", "Quick energy burn"],
+        ["Sprint in place or do burpees for 1 minute", "High intensity, short duration"],
+        ["Challenge: how many squats in 2 minutes?", "Beat your own record"]
+      ]
+    },
+    calm: {
+      relax: [
+        ["Make your favorite tea or coffee slowly and mindfully", "Pay attention to each step of the process"],
+        ["Look out the window and observe for 5 minutes", "Notice details, weather, movement"],
+        ["Practice gratitude: list 5 specific things you appreciate today", "Be detailed, not generic"]
+      ],
+      creative: [
+        ["Write a detailed description of your current mood", "Use metaphors and sensory details"],
+        ["Sketch or photograph your current view", "Capture this moment"],
+        ["Write a letter to your future self", "What do you want to remember about today?"]
+      ],
+      learn: [
+        ["Read one chapter of a book you've been meaning to start", "Fiction or non-fiction, your choice"],
+        ["Watch a short video essay on a topic you're curious about", "Try channels like Vox, Kurzgesagt, or Vsauce"],
+        ["Learn about one constellation visible tonight", "Use an astronomy app or website"]
+      ],
+      physical: [
+        ["Do a 5-minute yoga flow: sun salutations", "Gentle, flowing movements"],
+        ["Take a mindful walk: focus on each step", "Notice how your body moves"],
+        ["Practice standing meditation for 3 minutes", "Stand still, breathe, observe sensations"]
+      ]
+    }
+  },
+  medium: {
+    bored: {
+      relax: [
+        ["Watch 2-3 episodes of a comfort show you've seen before", "Something familiar and easy"],
+        ["Have a full phone call with a friend you haven't talked to in a while", "Actually call, don't text"],
+        ["Take a bath with music, candles, and good lighting", "Create a full sensory experience"]
+      ],
+      creative: [
+        ["Rearrange furniture in one room", "Fresh perspective on your space"],
+        ["Cook or bake something new from a recipe", "Try that dish you've saved"],
+        ["Create a playlist for a specific mood or memory", "Tell a story through songs"]
+      ],
+      learn: [
+        ["Watch a full documentary on Netflix or YouTube", "Something you know nothing about"],
+        ["Start an online course module on Coursera or Khan Academy", "Pick a topic you're curious about"],
+        ["Listen to a podcast episode: Radiolab, 99% Invisible, or This American Life", "Choose something story-driven"]
+      ],
+      physical: [
+        ["Go for a 30-minute walk in a part of your neighborhood you rarely visit", "Explore new streets"],
+        ["Follow a 20-minute yoga video: Yoga with Adriene", "Full practice for flexibility"],
+        ["Go for a bike ride to a specific destination", "Coffee shop, park, or friend's place"]
+      ]
+    },
+    stressed: {
+      relax: [
+        ["Take a technology break: turn off phone for 30 minutes", "Read, rest, or just sit"],
+        ["Practice yin yoga: long, passive stretches", "Find a 30-minute video, very restorative"],
+        ["Journal: free write everything on your mind for 20 minutes", "No editing, no judgment, just dump it all"]
+      ],
+      creative: [
+        ["Paint or draw with the specific intention to express stress", "Use colors and shapes that feel right"],
+        ["Write a detailed account of what's stressing you, then write the ideal resolution", "Process and visualize solutions"],
+        ["Create something with your hands: knit, sculpt clay, build LEGO", "Repetitive, meditative making"]
+      ],
+      learn: [
+        ["Read about stoic philosophy: Marcus Aurelius or Epictetus", "Ancient wisdom on handling stress"],
+        ["Watch a lecture on emotional regulation or stress management", "Learn the science behind your feelings"],
+        ["Read calming poetry: Mary Oliver, Rumi, or Hafiz", "Let words wash over you"]
+      ],
+      physical: [
+        ["Do a restorative yoga session with props and bolsters", "45 minutes of deep relaxation"],
+        ["Go for a slow, meditative walk for 30-45 minutes", "Every step deliberate and grounding"],
+        ["Practice tai chi following a guided video", "Flowing, meditative movement"]
+      ]
+    },
+    restless: {
+      relax: [
+        ["Play an engaging video game for 30 minutes", "Something immersive but not stressful"],
+        ["Work on a puzzle: jigsaw, Rubik's cube, or mechanical puzzle", "Channel focus into something tangible"],
+        ["Organize a larger space: closet, bookshelf, or room", "Satisfying transformation"]
+      ],
+      creative: [
+        ["Start a bigger art project: painting, writing, building", "Something you can come back to"],
+        ["Film and edit a short video: vlog, comedy sketch, or montage", "Full creative process"],
+        ["Write the first scene of a story or script", "Let your imagination run"]
+      ],
+      learn: [
+        ["Deep dive research on a random topic that interests you", "Follow the Wikipedia rabbit hole"],
+        ["Learn a new skill on YouTube: card trick, juggling, origami", "Practice for 30 minutes"],
+        ["Watch a series of videos on how something complex works", "Engines, computers, human body"]
+      ],
+      physical: [
+        ["Do a full HIIT workout: 30 minutes of intense intervals", "YouTube has thousands of options"],
+        ["Go for a run: 3-5 km at your pace", "Burn that restless energy"],
+        ["Learn a dance routine from TikTok or YouTube", "Challenging and fun"]
+      ]
+    },
+    calm: {
+      relax: [
+        ["Have a slow, intentional meal: cook, plate nicely, eat mindfully", "No phone, no TV, just food"],
+        ["Sit in a comfortable spot and just observe your thoughts for 20 minutes", "Not meditation, just awareness"],
+        ["Listen to a full album you love without doing anything else", "Eyes closed, full attention"]
+      ],
+      creative: [
+        ["Work on a creative project with full focus", "Writing, art, music—deep work"],
+        ["Journal about recent experiences and what you learned", "Reflective writing"],
+        ["Experiment with photography: shoot with a theme or constraint", "Composition, lighting, subject"]
+      ],
+      learn: [
+        ["Read several chapters of a book that challenges you", "Fiction or non-fiction, something substantial"],
+        ["Study a topic deeply: take notes, make connections", "Academic approach to learning"],
+        ["Watch a masterclass or in-depth tutorial", "Learn from an expert"]
+      ],
+      physical: [
+        ["Do a full yoga practice: 45 minutes flow and meditation", "Complete mind-body experience"],
+        ["Go for a long, contemplative walk: 45-60 minutes", "No destination, just movement"],
+        ["Practice qigong or tai chi with full attention", "Energy cultivation and flow"]
+      ]
+    }
+  },
+  long: {
+    bored: {
+      relax: [
+        ["Have a full movie marathon: trilogy or themed series", "Snacks, comfort, full immersion"],
+        ["Spend the day at a museum, aquarium, or zoo", "Get lost in exploration"],
+        ["Have a spa day at home: face mask, nails, hair treatment, everything", "Full pampering ritual"]
+      ],
+      creative: [
+        ["Start and finish a complete creative project today", "Painting, craft, build—see it through"],
+        ["Cook an elaborate multi-course meal", "Challenge yourself with something complex"],
+        ["Completely redesign and decorate a room", "Move furniture, add art, transform space"]
+      ],
+      learn: [
+        ["Take multiple lessons in a new skill: online course or tutorials", "Dedicate the day to learning"],
+        ["Read an entire book in one sitting", "Find a spot, minimize distractions, read"],
+        ["Watch a full documentary series: Ken Burns, Planet Earth, etc.", "Deep dive into a subject"]
+      ],
+      physical: [
+        ["Go on a day hike or long trail walk", "Pack snacks, water, and explore nature"],
+        ["Spend the day trying a new sport or activity", "Rock climbing, kayaking, dance class"],
+        ["Explore a new part of your city on foot or bike all day", "Urban adventure"]
+      ]
+    },
+    stressed: {
+      relax: [
+        ["Take a full mental health day: sleep in, rest, gentle activities only", "Permission to do nothing"],
+        ["Spend the day in nature: hike, park, beach, forest", "Disconnect and recharge"],
+        ["Have a complete digital detox: no phone, no computer all day", "Read, walk, think, rest"]
+      ],
+      creative: [
+        ["Create something cathartic: destroy and rebuild, paint emotions, write rage", "Express everything"],
+        ["Journal extensively: morning pages, shadow work, gratitude, goals", "Process all feelings"],
+        ["Make art therapy your day: multiple mediums, no judgment", "Visual emotional processing"]
+      ],
+      learn: [
+        ["Read multiple books on stress, anxiety, or mental health", "Understand what you're experiencing"],
+        ["Take a full course on meditation, mindfulness, or emotional regulation", "Invest in coping skills"],
+        ["Watch lectures on philosophy of suffering: Buddhism, Stoicism, existentialism", "Find meaning and perspective"]
+      ],
+      physical: [
+        ["Do a full day of restorative practices: yoga, meditation, stretching", "Move slowly and listen to your body"],
+        ["Go for a long, gentle walk somewhere quiet", "No music, no phone, just presence"],
+        ["Book or follow a long guided body-scan meditation", "Deep relaxation and nervous system reset"]
+      ]
+    },
+    restless: {
+      relax: [
+        ["Have a complete leisure day: whatever feels fun in the moment", "No pressure, no plans, just follow joy"],
+        ["Spend the day on a video game you love but haven't had time for", "Full immersion, no guilt"],
+        ["Go on a long drive with good music and no destination", "Windows down, freedom feeling"]
+      ],
+      creative: [
+        ["Build something physical that you've been wanting", "Follow a tutorial or design your own"],
+        ["Write a short story or series of poems", "From idea to finished piece in one day"],
+        ["Film and edit a longer creative video project", "Full production from start to finish"]
+      ],
+      learn: [
+        ["Take an intensive workshop or class on something new", "Full day of focused learning"],
+        ["Study a complex subject until you feel you understand it", "Deep dive with breaks"],
+        ["Research and create a guide on a topic you're passionate about", "Compile knowledge into something useful"]
+      ],
+      physical: [
+        ["Go on an all-day adventure: hike, bike, explore", "Pack lunch, water, and explore"],
+        ["Try multiple physical activities throughout the day", "Variety keeps it interesting"],
+        ["Train for something specific with focused practice", "Work toward a skill or goal"]
+      ]
+    },
+    calm: {
+      relax: [
+        ["Spend the day doing exactly what feels right moment to moment", "No schedule, just intuition"],
+        ["Create a slow, cozy atmosphere all day: music, lighting, comfort", "Let the day unfold naturally"],
+        ["Sit with a notebook and reflect on the last few months of your life", "Notice patterns and growth"]
+      ],
+      creative: [
+        ["Work deeply on a meaningful personal project", "Something you truly care about"],
+        ["Write or create something you've been putting off", "Let it finally exist"],
+        ["Document a day in your life through writing or photos", "Capture ordinary beauty"]
+      ],
+      learn: [
+        ["Read deeply on a topic that shapes how you see the world", "Philosophy, psychology, or art"],
+        ["Take a long-form course or workshop", "Commit fully to learning"],
+        ["Study the work of a creator you admire", "Understand how they think"]
+      ],
+      physical: [
+        ["Spend hours moving gently: walking, stretching, resting", "Let your body lead"],
+        ["Try a long mindful movement practice", "Yoga, tai chi, or qigong"],
+        ["Be physically active in a way that feels joyful, not forced", "No goals, just movement"]
+      ]
+    }
+  }
+};
+</script>
+</body>
+</html>
